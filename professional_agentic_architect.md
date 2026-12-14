@@ -39,4 +39,26 @@ https://services.google.com/fh/files/misc/professional_agentic_architect_exam_gu
 ## Certification path
 https://www.skills.google/paths/4525
 
+By 13th Jan I need to complete
+ 
+
+
+On-demand training on Google Skills
+Stage 1 courses are designed to set you up with the knowledge you need to participate fully in the next stage of live training.
+ 
+To qualify for Stage 2, you must complete ALL of the following on-demand courses (~25 hours) by Jan. 13, 2027 at 11:59 PM PST.
+ 
+
+•	Understand Google Cloud Agents - 8hour
+•	Agentic Strategy: Discover, Design, and Prototype - 3hour
+•	Agentic Engineering: Build and Ship - 3 hour
+•	Engineer AI Agents with Agent Development Kit (ADK) - 2 hour
+•	Build Agent Skills with Google - 3 hour
+•	AgentOps: Operationalize AI Agents on Google Cloud - 5 hour
+•	Deploy Multi-Agent Systems with Gemini Enterprise Agent Platform - 6 hour
+
+
+
+
+
 
