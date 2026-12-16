@@ -203,3 +203,53 @@ created agents
 deep learning
 slide generation
 read internal data via gdrive
+
+
+## Introduction to Conversational Agents on Google Cloud
+
+What is a conversational agent?
+
+A conversational agent is a virtual agent that can have natural language conversations with users via text or voice to provide self-service and support. Similar to other agents you've learned about, they can be built using a mix of predefined logic and advanced generative AI and are designed to handle a wide range of tasks like customer service inquiries, e-commerce, and internal support.
+
+Multilingual agents
+Conversational Agents is designed to handle global customer service needs by supporting multiple languages. With the language selector, you can provide language-specific data for things like user phrases, intents, entities, and agent responses for each language you add.
+
+Visualized flows for conversation design
+The Conversational Agents console is a user interface that allows users to create interactive agents using both deterministic flows and generative features like playbooks and data stores. The visual development offerings in Conversational Agents make agent creation and maintenance more efficient and scalable.
+
+Visual Flow Builder
+
+With the Visual Flow Builder the entire agent logic is presented as a state-machine diagram. This helps transform complex, multi-turn dialogue paths into an easy-to-understand visual graph, allowing developers and designers to quickly see, edit, and share the conversation structure.
+
+The visual interface also helps speed up the debugging process, as it allows developers to visually trace the active path and page, simplifying the identification of logic errors.
+
+
+Reusable Intents
+
+An intent categorizes the user's ultimate goal for one turn (e.g., "I want to cancel my order"). As a reusable resource, the same Intent can trigger a different action depending on the active page or flow.
+
+### CI/CD integration and scalability
+
+Testing and quality assurance
+The platform offers specific tools to ensure agent quality throughout the development lifecycle:
+
+Continuous testing and deployment: This core feature allows for automated quality checks that can be integrated into the deployment pipeline, ensuring that every change is validated before reaching users.
+
+Test cases: Developers can define and manage Test cases directly within the platform. These structured tests are crucial for regression testing and verifying that the agent's expected conversational paths and business logic remain intact after new updates.
+
+
+Version and environment management
+Sophisticated controls enable safe and consistent deployment across different stages:
+
+Versions and environments: Conversational Agents natively support the creation of multiple deployment environments (e.g., Development, Staging, Production). This allows teams to test changes in isolation.
+
+Snapshots: The ability to take a snapshot of flow and playbook versions provides a crucial safety net, acting as immutable release candidates that can be promoted through environments or quickly rolled back if an issue is discovered. This is the foundation of version control for conversational logic.
+
+
+Code and asset management
+The platform facilitates external and automated management of agent configurations through Git export/restore. This functionality supports true code versioning and management by allowing agent configurations to be exported to and restored from a Git repository. This is a critical component for integrating with external CI/CD systems, enabling collaboration, and maintaining a clear history of all changes.
+
+
+Omnichannel support
+The platform is designed to deploy a single agent model across numerous customer touchpoints. Agents can be seamlessly integrated into websites via chat widgets, mobile apps, popular social messaging platforms, and Contact Center AI systems for IVR (Interactive Voice Response) and voicebots. This ensures a consistent conversational experience and brand voice, regardless of the channel the user chooses for interaction.
+
