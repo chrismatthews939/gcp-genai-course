@@ -194,3 +194,12 @@ Gemini Notebook: Acts as an AI-powered research and knowledge assistant to summa
 
 3
 Deep Research: Performs extensive searches across the web and enterprise data to create comprehensive reports.
+
+## Lab
+
+Used Gemini enterprise
+
+created agents
+deep learning
+slide generation
+read internal data via gdrive
