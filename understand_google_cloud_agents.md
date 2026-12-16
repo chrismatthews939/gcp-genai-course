@@ -253,3 +253,8 @@ The platform facilitates external and automated management of agent configuratio
 Omnichannel support
 The platform is designed to deploy a single agent model across numerous customer touchpoints. Agents can be seamlessly integrated into websites via chat widgets, mobile apps, popular social messaging platforms, and Contact Center AI systems for IVR (Interactive Voice Response) and voicebots. This ensures a consistent conversational experience and brand voice, regardless of the channel the user chooses for interaction.
 
+## Lab used Google Conversational agents to create an agent for booking a flight
+
+Included dialogue, routines and intents to move through a process of booking a flight
+
+
