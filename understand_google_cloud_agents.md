@@ -79,3 +79,118 @@ Manage context carefully: More context is not always better.
 Use MCP for integration: Standardise how agents discover and interact with tools.
 Choose the right pattern: Match architecture complexity to the task.
 Prioritise routing accuracy: Multi-agent systems depend on selecting the correct agent.
+
+
+Categorizing agents by business impact
+
+Customer service agents
+Customer service agents deliver highly personalized customer experiences by understanding and resolving customer needs. They often utilize Conversational Agent features like Generative Responses and Generative Playbooks to quickly build virtual agents.
+
+Employee productivity agents
+Employee productivity agents boost productivity by streamlining processes, managing repetitive tasks, answering employee questions, as well as editing and translating critical content and communications.
+
+Gemini facilitates these actions through a unified platform that supports employees in executing complex tasks like generative search, workflow automation, and content synthesis from a single conversational interface.
+
+Creative agents
+Creative agents supercharge the design and creative process by generating content, images, and ideas, assisting with design, writing, personalization, and campaigns.
+
+Code agents
+Code agents accelerate software development with AI-enabled code generation and coding assistance, and help developers ramp up on new languages and code bases. Many organizations are seeing significant gains in productivity, leading to faster deployment and cleaner, clearer code.
+
+Data agents
+Data agents are built for complex data analysis. They have the potential to find and act on meaningful insights from data, while grounding results in source data.
+
+Security agents
+Security agents strengthen security posture by mitigating attacks or increasing the speed of investigations. They can oversee security across various surfaces and stages of the security life cycle: prevention, detection, and response.
+
+## Developing agents with Google Cloud
+
+Google's AI Agent development offerings
+
+Professional code frameworks and tools
+Google has tools that empower business experts to build AI Agents directly. AppSheet enables users to transform a simple spreadsheet into a fully functional app. You can simply describe the app you need, and AppSheet builds it automatically with the help of Gemini for App Creation(opens in a new tab).
+
+Agent creation can also be streamlined using tools like Agent (opens in a new tab)Designer(opens in a new tab) (part of Gemini) and the ADK Visual Agent Builder, both of which feature a visual workflow designer.
+
+For customer service, Customer Engagement Suite and Google Cloud Contact Center as a Service lets business users visually build powerful virtual agents, specifically with Conversational Agents(opens in a new tab).
+
+Building faster with assistance
+
+Google offers several enterprise-ready tools designed for occasional developers who need to build faster or with more assistance. These include key services like Agent Search(opens in a new tab) and Gemini(opens in a new tab). Each tool supports no-code and low-code solutions for gen AI agents, backed by state-of-the-art embeddings and hybrid search.
+
+Hundreds of connections to global scale and governed data sources and tools are facilitated through application integrations(opens in a new tab). These console based interfaces allow you to setup full agents or workflows or mix-and-match, often resulting in a hybrid of code and configured services.
+
+Professional code frameworks and tools
+For professional software engineers who need more control, Google Cloud supports code-first agent development via ADK and Genkit(opens in a new tab). Built on an open-source, open-tool foundation, ADK enables developers to construct complex multi-agent architectures using multi-language SDK support (including Python, Go, and Java).
+
+Engineering teams can build, scale, govern, and optimize AI agents in one place with Gemini platform.(opens in a new tab)
+
+Development workflows can be further accelerated using developer productivity tools such as Gemini Code Assist, Jules, and Firebase Studio.
+
+Off-the-shelf (SaaS)
+Gemini provides the software as a service (SaaS) experience for users to simply use agents off-the-shelf. It includes tools like enterprise connectors, a knowledge graph, along with pre-built and custom agents. It also has mechanisms for policy enforcement and agent discoverability.
+
+
+Business users
+Business users can build agents without code using the Conversational Agents platform, which is a part of the Customer Engagement Suite. This layer enables business users to build and manage agents without writing code, featuring a fully managed runtime, integrated analytics and continuous integration and continuous delivery (CI/CD) capabilities. It also offers the ability to mix deterministic flows with powerful LLMs and platform integrations.
+
+
+Developer platform
+Gemini platform also provides an agent development platform that helps developers create agents with their desired level of abstraction. It offers several capabilities, including the Agent Development Kit (ADK), agent garden, agent runtime, and the Gemini API.
+
+ADK provides a comprehensive set of tools for developers, including tools and integrations through agent garden and core capabilities for the outer-loop orchestration of agents.
+
+Agent runtime is the fully managed runtime for the developer platform, offering infrastructure services like monitoring, trace logging, long-term memory, and session management. It also features the Example Store to manage few-shot examples (small data sets used to guide the model), alongside the Agentic Autorater for quality assurance and performance evaluation.
+
+The Gemini API gives developers access to core technological components, including the multimodal intelligence engine and the agent's inner-loop tools (like code interpreters and search), all powered by models that are specifically optimized for advanced agentic reasoning and planning.
+
+
+Enterprise governance
+Google Cloud's agent platforms provide enterprise governance features ensuring agents operate securely, reliably, and in compliance with organizational policies. Whether agents are built with no-code tooling by business users or developed with complex logic by engineers, they are subject to these governance controls.
+
+Choosing the right Google Cloud agent platform for your project
+
+There are many Google Cloud platforms for developing agents. However, the best agent platform for your project depends primarily on who is building it and the required level of control and complexity.
+
+Business users looking to build employee-facing tools can leverage Gemini, while those aiming to build agents that directly interact with customers have options like Conversational Agents. These tools allow for the creation of agents with deterministic workflows and the configuration of basic generative AI capabilities. To build these user-facing interactions, you can choose from multiple interfaces, such as:
+
+Text-based chat bots
+
+Custom web and mobile applications
+
+Video-based experiences (e.g., using the Gemini Live API(opens in a new tab))
+
+Gemini is a great choice when you need out-of-the-box agents or a simple way to create employee productivity agents with chat and search functionality. This is the simplest entry point for internal team use cases.
+
+Conversational Agents provides a low-code, fully managed enterprise conversation for building customer service voice or chat bots, or assisting human agents. It's ideal for customer engagement use cases where structured, multi-turn conversations are key.
+
+Customer Experience (CX) Agent Studio is a low-code environment for building generative-first customer experience agents. Because it's built on ADK, teams can coordinate multiple agents that share context across a conversation, connect them to business systems, and add code when they need more control.
+
+Choose CX Agent Studio when customer conversations are open-ended or span several steps and systems. Choose Conversational Agents when you need predictable, structured flows that you can extend with generative features.
+
+Developers who need to build and deploy customized agents or otherwise want to use code to define aspects of the agent's logic can select Gemini platform. Among its many capabilities, Gemini platform enables developers to build agents using ADK, an open-source agent development framework, to customize agent behavior and easily access Google Cloud's tooling. Once created, agents can be deployed on Google Cloud using agent runtime.
+
+Agents available in Gemini
+
+Agents can be pre-built or customized, and you can choose the option that best suits your needs.
+
+Premade agents: These are ready-to-use agents developed by Google, providing immediate functionality for common tasks like deep research, idea generation, and data analysis.
+
+No-code agents: If you prefer to build your own, you can create custom agents without writing any code using Agent Designer. The agents you build can be made available for users across departments, and accessed via the Agent Gallery.
+
+Custom agents: For more complex or specialized needs, developers can build highly customized agents with ADK.
+
+Partner-made agents: Gemini also supports integration with agents developed by third-party partners, expanding the range of available functionalities. You can find partner-made agents for your specialized needs with the AI agent finder.
+
+Google-built agents
+
+Google-built agents in Gemini provide immediate, out-of-the-box functionality. Built directly by Google to streamline complex workflows, these ready-to-use agents include:
+
+1
+The assistant: Provides conversational assistance, answers complex questions, and generates text. You can choose between different models. 
+
+2
+Gemini Notebook: Acts as an AI-powered research and knowledge assistant to summarize, extract, and write based on your provided sources.
+
+3
+Deep Research: Performs extensive searches across the web and enterprise data to create comprehensive reports.
