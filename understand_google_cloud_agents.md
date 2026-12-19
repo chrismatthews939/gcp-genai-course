@@ -402,5 +402,145 @@ Output: The LLM uses the retrieved, verified internal data to formulate the fina
 •
 Specialization: This RAG process is critical for the ROI agent because it ensures that the customized solution designs and profit projections are based strictly on Cymbal Labs' approved, internal data and algorithms.
 
+## Introduction to Agent Development Kit
+
+Agent Development Kit (ADK) is an open-source, flexible, and modular framework for developing, evaluating, and deploying AI Agents. It shifts agent creation from basic prompt engineering to a more structured, code-first software development approach, providing developers with the precise control needed to build complex, enterprise-ready multi-agent systems.
+
+Core features and benefits of ADK
+
+ADK was built to simplify the end-to-end development of agents, making it feel more like traditional software development. It can be used with popular LLMs and open-source generative AI tools and is designed with a focus on tight integration with the Google ecosystem.
+
+ADK's features are designed around four core pillars, providing the stability and control required for production-ready applications.
+
+Flexible orchestration
+ADK helps you precisely control how your agents work. You can set up predictable pipelines using workflow agents (sequential agents, parallel agents, and loop agents). For complex situations, you can leverage LLM-driven dynamic routing, which allows the agent to dynamically adapt its strategy based on real-time information.
+
+
+Multi-agent architecture
+Instead of a single complex agent you can create multiple specialized agents and organize them in a hierarchy with ADK. This allows a primary agent to delegate tasks based on each agent's specific, specialized role, making the whole system more reliable and easier to scale.
+
+
+Rich tool ecosystem
+Agents can utilize pre-built tools (e.g., Google Search, Code Execution), integrate with custom APIs and enterprise systems, or incorporate functions from third-party libraries (like LangChain). The system also supports using other agents as tools for a highly modular design.
+
+Integrated developer experience
+
+Code-first and modular design: Agent logic, tools, and orchestration are defined directly in code (supported languages include Python, Go, and Java), promoting modularity, testability, and version control.
+
+Integrated tooling: ADK includes a command-line interface (CLI) tool and a web-based UI so developers can easily run, test, and debug agents locally.
+
+Built-in evaluation: ADK includes tools to test your agent's performance against predefined scenarios. The built-in feature evaluates the quality of the final answer and the step-by-step reasoning (also known as execution trajectory) which the agent used to reach that answer.
+
+### Development options
+Containerization support in ADK provides three main deployment routes.
+
+Managed runtime: Deploying with agent runtime offers a fully managed, auto-scaling service specifically built for agents, minimizing operational overhead.
+
+Serverless: Deploying to Cloud Run provides a scalable, serverless container platform for more custom needs.
+
+Custom infrastructure: Deploying to Google Kubernetes Engine (GKE) or any other container platform gives maximum control over the environment.
+
+### native streaming
+
+ADK offers built-in support for bidirectional audio and video streaming, handling live two-way sound and video simultaneously. This low-latency capability enables the responsiveness required for advanced conversational applications.
+
+### safety and security
+
+ADK allows developers to implement necessary security and safety patterns directly within the agent's design. This defense includes explicit action authorization, in-tool guardrails to strictly limit system access, and sandboxed code execution. Additionally, ADK integrates with Google Cloud network controls (such as VPC Service Controls) to prevent data exfiltration.
+
+### Multi-agent communication with ADK
+
+When an enterprise workflow spans multiple specialized domains—such as researching data, evaluating compliance, and drafting client deliverables—a single monolithic model prompt struggles with reliability. ADK solves this challenge by enabling developers to assemble teams of modular, single-responsibility agents coordinated by a centralized orchestrator.
+
+Agent-to-Agent (A2A) protocol
+
+For distributed agents to collaborate across different servers or programming languages, they require a universal communication standard. ADK uses A2A. Every A2A-compliant agent exposes a self-describing capability contract at /.well-known/agent.json. The contract defines:
+
+The agent's identity and description.
+
+The input arguments it accepts.
+
+The structured output schema returned by the agent.
+
+This decoupling allows orchestrators to call remote agents over standard web protocols using URLs without importing their underlying application code.
+
+Beyond A2A: Open standards and integrations
+
+Cross-framework collaboration
+Because A2A is framework-agnostic, an ADK agent can publish its capabilities and a LangChain agent can call them over the protocol—no shared code required.
+
+
+Model Context Protocol (MCP)
+ADK supports MCP, which standardizes how agents access external data sources and connects them to enterprise data and knowledge systems that follow the same standard.
+
+
+Tool wrapping
+ADK can consume tools built in popular open-source frameworks such as LangChain, LangGraph, CrewAI, and LlamaIndex. Once wrapped, an external capability works as a native tool that ADK's orchestrating agents can discover and use in their decision-making.
+
+Stateless specialists, stateful orchestrator
+
+Once agents share a common language, they need a manager to coordinate them. In an ADK system, that manager is the orchestrator agent, which holds the centralized session state—the running record of everything that has happened so far.
+
+Specialist agents, such as a researcher or a judge, stay stateless. They receive a task, complete it, and return the result. If a specialist crashes and restarts, no progress is lost, because the orchestrator still holds the state. Before you write code, define exactly what the state needs to capture—for example, research findings and judge feedback.
+
+
+Orchestrating multi-agent workflows with ADK
+
+With a common communication standard in place, the next challenge is coordination: deciding which agent runs, when, and under what conditions. In this lesson, you learn the two orchestration strategies ADK provides, how to combine gen AI decisions with deterministic code, and how an orchestrator runs a complete workflow while streaming progress to client applications.
+
+ADK orchestration patterns
+
+ADK offers two strategies for multi-agent workflows: deterministic patterns for structured paths (such as order fulfillment) and LLM-driven dynamic routing for flexible coordination (such as live chat).
+
+Deterministic workflow patterns
+
+When task flow must be predictable, repeatable, and governed by strict business logic, use deterministic patterns. Specialized workflow agents handle these patterns without using an LLM to make routing decisions.
+
+Agent type
+
+Purpose
+
+Use case
+
+Sequential agent
+
+Runs a list of sub-agents in a fixed, linear order.
+
+A fixed process like "validate input → retrieve data → generate report."
+
+Parallel agent
+
+Runs multiple independent sub-agents concurrently.
+
+Fetching financial data, market news, and competitor analysis simultaneously to minimize latency.
+
+Loop agent
+
+Runs a sub-agent repeatedly until a specific condition is met or a maximum iteration count is reached.
+
+Iteratively refining a piece of generated code based on unit test feedback.
+
+LLM-driven dynamic routing
+
+Not every workflow can be mapped in advance. When the right next step depends on what the user asks, ADK relies on the LLM agent, which uses a model's reasoning to coordinate the work.
+
+Dynamic delegation: When an LLM agent receives a request, it reasons over its instructions and the user's query, then decides which tool or specialized sub-agent should handle the task.
+
+Hierarchical composition: Agents can contain other agents, enabling nested, multi-level delegation. For example, a root agent might delegate a research task to a research agent, which then uses a parallel agent to run multiple searches concurrently. Each sub-agent has one parent, so the resulting hierarchy works like an organizational chart.
+
+Combining gen AI with deterministic code
+
+LLMs Flexibility
+Handles tasks that thrive on ambiguity and fluid reasoning. Examples: interpreting user requests, summarizing research findings, or selecting the right tools.
+
+Deterministic code (reliability)
+Handles critical actions, such as calling secured APIs, writing to databases, or validating calculations. Uses pre-approved, testable Python code governed by strict workflow rules.
+
+Workflow orchestration
+Controls the precise sequence of operations, allowing flexible agents to analyze data while deterministic logic governs when processes end.
+
+
+
+
 
 
