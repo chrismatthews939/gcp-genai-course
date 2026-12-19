@@ -257,4 +257,150 @@ The platform is designed to deploy a single agent model across numerous customer
 
 Included dialogue, routines and intents to move through a process of booking a flight
 
+## Introduction to Customer Experience (CX) Agent Studio
+
+Customer Experience (CX) Agent Studio is Google's managed, low-code conversational agent tool for external agents built on ADK. The platform uses AI and an agent builder user interface to guide you through the process of creating agent applications. 
+
+### CX Agent Studio pillars
+
+CX Agent Studio uses gen AI for logic and creation, accelerating the agent development process and making it more intuitive.
+
+
+
+Click to flip
+This architecture lets multiple specialized AI agents work together to handle complex conversations.
+
+
+
+Click to flip
+It easily connects AI with external tools which act as the agent's bridge to the outside world, allowing it to interact with other systems.
+
+Benefits of CX Agent Studio
+
+CX Agent Studio is built for speed and scale that can help shorten your time to value, lower operating costs, and provide end users with seamless omnichannel engagement.
+
+Expand each of the four items to learn more about CX Agent Studio benefits.
+
+
+Build instantly
+From strategy to agent in hours. Forget complex coding. You can ground the agent in your business vision simply by uploading strategy documents or past chat transcripts. The AI-powered builder guides you through the process, generating prompts and configurations automatically.
+
+
+Deploy everywhere
+Once built, your agent establishes a single, consistent brand voice that can be deployed across every channel (web, mobile, and social) in just a few clicks. It integrates with your core business systems to ensure context-aware responses regardless of where the customer is chatting.
+
+
+Control quality
+Moving to AI doesn't mean losing control. CX Agent Studio includes testing to validate responses before deployment and provides continuous feedback loops using live conversation insights. You can automatically generate evaluation datasets to ensure your agent stays on-brand and compliant.
+
+
+Sound natural
+CX Agent Studio uses advanced models to make your CX agent sound natural and respond quickly. This includes Gemini's native audio model for low-latency audio to audio conversations.
+
+Key takeaway
+
+CX Agent Studio is a managed, low-code platform that enables enterprises to quickly build, scale, and deploy sophisticated conversational agents without managing complex infrastructure. By combining a generative-first, multi-agent approach with enterprise-grade security and debugging tools, it allows developers to focus entirely on user experience, creating natural-sounding assistants that balance creative AI flexibility with strict business logic.
+
+CX Agent Studio uses a generative-first, multi-agent architecture to manage complex, open-ended customer journeys. While Conversational Agents handles structured, high-volume support within a single system, CX Agent Studio connects separate support and sales functions. By coordinating specialized agents that share context, the platform automatically routes pre-qualified leads to the human sales team alongside their complete conversation history, protecting high-value accounts without making customers start over.
+
+## Introduction to building agents with Gemini
+
+Gemini provides a comprehensive platform for developers to build, orchestrate, and deploy production-ready AI Agents, connecting them to enterprise data and a fully managed runtime environment. It is specifically tailored to meet the needs of enterprises by providing developers with components for developing, running, and managing custom agents that can interact with proprietary data and systems.
+
+Core development considerations
+
+For an agent to succeed in production, its intelligence must be backed by a robust, operational platform. We'll now examine the features that can help you with quickly developing sophisticated agent logic and providing security, scaling, and management.
+
+Design
+Agent garden is a centralized library with pre-built agent samples and reusable features, providing blueprints and source code for specific use cases.
+
+Development
+ADK is an open-source framework for agent development designed to make agent creation feel more like traditional software development.
+
+Deployment
+Agent runtime provides the infrastructure to run agents reliably and at scale, serving as a managed environment to handle complex, ongoing processes.
+
+### Agent garden
+
+Agents
+The agents in agent garden are pre-built, end-to-end solutions for specific use cases. For example, you might find an agent designed for customer service, data analysis, or creative writing. These agents are ready to be used and can be customized to fit your needs. To use an agent from the garden, you can select it and deploy it to your project.
+
+Tools
+Tools are the individual components that you can add to your own agents. They provide specific functionalities, like interacting with a database, calling an external API, or performing a search. You can browse the available tools in the agent garden and integrate them into your agents built with ADK. This allows you to extend your agent's capabilities without having to build these functionalities from scratch.
+
+Agent Development Kit
+
+As the open-source framework for agent creation, ADK provides the tools developers need to define how their agents reason and interact.
+
+•
+Tool and model use: ADK provides the foundational logic for your agent to intelligently select and utilize external tools (like APIs) and choose the appropriate underlying Gemini model for any given task. This is the logic that transforms a passive system into an active, decision-making agent.
+
+•
+Orchestration: Achieving complex goals requires breaking tasks into a sequence of steps. The orchestration capability within ADK manages multi-step workflows, ensuring agents follow a logical plan, handle errors, and coordinate with specialized sub-agents.
+
+
+Agent runtime
+
+After using ADK to build and test your agents locally, you need to move your agent into a live, production-ready environment that can handle millions of users, maintain session memory, and meet enterprise security standards. Once an agent's code is ready, agent runtime provides the infrastructure to run it reliably and at scale, serving as the production environment.
+
+Tracking, logging, and operations
+Provides full visibility into your agent's performance, execution path, and usage logs which are essential for debugging and continuous optimization in production.
+
+
+Sessions and short term memory
+Maintains context within the current conversation, allowing the agent to remember what was just discussed for natural, multi-turn interactions.
+
+
+Long term memory bank
+Stores and recalls information from past interactions, user preferences, and learned knowledge, enabling deep personalization and improvement across different sessions.
+
+
+Code execution and simulation
+Enables the agent to run code (e.g., Python) to perform calculations or actions, and allows developers to safely test agent behavior before deployment.
+
+
+Security, identity management, and scaling
+Handles all the essential infrastructure: automatic scaling to handle high traffic, secure access controls, and identity management for enterprise compliance.
+
+## Enterprise connectivity and the model ecosystem
+
+Agents are defined by their ability to interact with external systems and utilize advanced intelligence. This lesson will explore the Gemini platform components that give the agent its knowledge and its ability to act in the real world. This involves connecting to enterprise data, integrating with external systems, and leveraging the most powerful large language models (LLMs).
+
+Data and tools for enterprise connectivity
+
+Gemini platform helps connect agents to knowledge across your entire enterprise environment. This includes various data sources, external tools, and APIs, giving your agents the full context and capabilities they need to succeed.
+
+This comprehensive approach to integrating data and tools is often referred to as 'grounding' the model. One of the most powerful ways to connect your agent to this enterprise knowledge is through a technique that allows the model to dynamically retrieve and utilize up-to-date, proprietary data, a capability known as Retrieval-augmented generation, or RAG.
+
+Retrieval Augmented Generation (RAG)
+
+Gemini platform simplifies access to a wide range of data sources for grounding. This includes public data, which accesses real-time information via services like Google Search and Google Maps. It also covers enterprise data, connecting directly to your internal documents, databases, and proprietary knowledge bases, leveraging tools like BigQuery Data Agents and others.
+
+By connecting agents to trusted sources, Gemini platform helps reduce hallucinations and improve the accuracy of your agent's outputs.
+
+our AI Agent must be able to integrate deeply with your existing business systems and data sources to perform real-world actions. Gemini platform provides a robust set of tools and connectivity options to make your agent a powerful extension of your enterprise.
+
+Ecosystem tools
+
+Gemini platform supports an open, flexible approach by integrating seamlessly with popular frameworks and industry standards. This allows you to leverage existing developer knowledge and open-source innovation through:
+
+•
+Framework support: Gemini platform works with leading open-source frameworks, including LangChain, LangGraph, LlamaIndex, and CrewAI.
+
+•
+Interoperability standards: Agents communicate securely using open protocols like model context protocol (MCP) and the agent-to-agent (A2A) protocol used for interoperability.
+
+
+Retrieval: The RAG agent first searches a secure, proprietary knowledge base to find the most relevant factual information. This knowledge base can include Cymbal Labs' internal pricing rules, historical sales data from the CRM/ERP, and real-world device performance logs.
+
+•
+Augmentation (grounding): The agent then passes these retrieved facts, evidence, to the LLM along with a query (e.g., "Calculate the 3-year ROI for customer X with this configuration").
+
+•
+Output: The LLM uses the retrieved, verified internal data to formulate the final solution design and financial justification. This helps ensure the calculations are accurate and avoid generating plausible but incorrect or generic information.
+
+•
+Specialization: This RAG process is critical for the ROI agent because it ensures that the customized solution designs and profit projections are based strictly on Cymbal Labs' approved, internal data and algorithms.
+
+
 
