@@ -781,3 +781,123 @@ Granting and revoking permissions
 Since authorization relies on the roles assigned to the agent's service account principal, managing access is done entirely through assigning or removing IAM roles. This process ensures the agent only has the necessary permissions.
 
 You have two primary options for managing these assignments. You can use the Google Cloud console for one-off changes, but the gcloud Command Line Interface (CLI) is recommended for programmatic or bulk role management.
+
+
+## Deploying and managing AI Agents in production
+
+Successfully moving an AI Agent from a prototype to a production environment requires a robust, scalable, and secure infrastructure. This lesson explores Google Cloud's comprehensive offerings and tools to manage the full lifecycle of your agents, from initial deployment to continuous monitoring and scaling.
+
+Deployment and infrastructure
+The choice of hosting platform depends on your agent's complexity, language, and required level of management.
+
+Agent runtime
+Deploying ADK agents to agent runtime gives you a fully managed path to production, with the following features:
+
+Managed service: This is a fully managed runtime environment specifically optimized for agent workloads. It handles infrastructure, scaling, and integrated memory/session management automatically.
+
+Simplified deployment: Developers can typically deploy their agents with a single Command Line Interface (CLI) action, significantly accelerating the path from development to live service.
+
+Security and interoperability: It natively supports standards like the Agent-to-Agent (A2A) protocol for secure collaboration between different agents and includes built-in security features.
+
+Agent runtime provides a managed execution and governance layer to securely deploy, scale, and operate custom and pre-built AI agents for automated workflows.
+
+
+Cloud Run
+For highly customized agents or those requiring a specific execution environment, Cloud Run is the recommended serverless container platform.
+
+Flexibility: It allows you to package your agent and all its dependencies into a container, offering maximum control over the runtime environment (including CPU/GPU allocation).
+
+Autoscaling: Cloud Run scales automatically and rapidly, often down to zero when not in use (pay-per-use pricing), making it highly cost-efficient for variable traffic.
+
+Exposition: Cloud Run is ideal for exposing agents via multiple mechanisms—as a web UI, a REST API endpoint, or through A2A communication.
+
+
+Google Kubernetes Engine (GKE)
+GKE is a container orchestration platform that's ideal for running many instances of an AI agent simultaneously. GKE provides the necessary control and scaling for complex AI workloads:
+
+Specialized hardware support: GKE is designed for deploying sophisticated, high-performance AI agents and their underlying models. It's ideal for users who require maximum control, specialized hardware, and a production-grade orchestration ecosystem.
+
+Full customization and orchestration: GKE offers the entire Kubernetes feature set, giving you fine-grained control over networking, storage, security, and the distribution of complex, multi-component agent architectures.
+
+Advanced scaling: Beyond basic scaling, GKE provides AI-aware autoscaling features like the GKE Inference Gateway and custom Horizontal Pod Autoscalers (HPA). This allows for optimized resource use, lower tail latency, and high throughput for demanding, variable traffic loads.
+
+Production Readiness: GKE ensures production stability through integrated security, detailed observability, and compatibility with MLOps pipelines.
+
+
+Compute Engine
+Compute Engine provides Infrastructure-as-a-Service (IaaS), offering highly customizable virtual machines (VMs). It represents the lowest level of abstraction among Google Cloud compute options, giving you the most control over the underlying environment.
+
+Customization: You can use Compute Engine when your AI agent has rigid, highly specific operating system, kernel, or networking requirements that cannot be met by managed services like Cloud Run or GKE.
+
+Legacy workload support: It is the ideal choice for migrating existing AI systems or legacy applications that require a specific OS or licensed software to run alongside the agent.
+
+Persistent services: Compute Engine VMs are well-suited for agents that are long-running, stateful, and require continuous, predictable resource allocation rather than the elastic, scale-to-zero nature of serverless platforms.
+
+Management overhead: The trade-off for the customization and control is full responsibility for managing the VM, including the operating system, patching, scaling, security, and networking configuration. It requires the highest operational overhead.
+
+
+Managed deployments for Conversational Agents and CX Agent Studio
+Agents built with Conversational Agents or CX Agent Studio run on a fully managed, serverless platform.
+
+Environments and versioning: You can snapshot agent versions and publish them to isolated environments (such as development, staging, and production) directly from the console.
+
+Autoscaling: Google Cloud automatically handles all underlying compute scaling and traffic spikes without manual configuration.
+
+Channel integration: You can expose your agent to end users immediately using built-in integrations—such as embedding Dialogflow CX Messenger into a webpage, or connecting to telephony and messaging platforms.
+
+Security and access control
+Production environments require strict control over who can access the agent, and what external systems the agent can interact with.
+
+Security focus
+
+Google Cloud tool/feature
+
+Purpose in agent security
+
+Identity and authorization
+
+Identity and Access Management (IAM)
+
+Ensures only authorized human users can interact with the agent (e.g., via a secured web UI) and grants the agent itself a service account with the minimum necessary permissions for its tools (principle of least privilege).
+
+Data perimeter
+
+VPC Service Controls
+
+Creates a secure perimeter around sensitive Google Cloud resources (like data stores and vector databases) to prevent unauthorized movement of data, directly mitigating the risk of data exfiltration.
+
+Tool permissions
+
+Scoped credentials and service accounts
+
+The agent's identity is used to call external APIs, ensuring that its access to a database or a file system is constrained to exactly what is needed for the task at hand.
+
+Monitoring
+Observability is important for diagnosing performance bottlenecks, auditing security events, and tracking business value.
+
+•
+Logging: Cloud Logging is used to capture comprehensive, structured logs of every agent interaction, tool invocation, and error. This supports the agent observability principle.
+
+•
+Tracing: Cloud Trace helps visualize the end-to-end latency of a conversation, breaking down time spent in LLM calls, tool executions (webhooks), and memory retrieval, allowing you to quickly find and fix bottlenecks.
+
+•
+Metrics: Cloud Monitoring tracks key operational metrics such as QPS (queries per second), error rates, and average latency.
+
+•
+Agent-specific metrics: Platforms like Conversational Agents provide specialized analytics for AI performance, tracking metrics like escalation rates, conversation outcomes, and tool failure rates.
+
+Lifecycle management
+
+Agents are constantly evolving and a clear process for updates ensures reliability.
+
+Versioning
+Use the built-in versioning capabilities with Cloud Run or agent runtime to snapshot your agent's code, models, and configuration at stable points.
+
+Environments 
+Deploy new agent versions to staging or test environments first, allowing your internal teams and red teams to validate behavior and security before pushing to production.
+
+Rollbacks
+Maintain a quick, reliable path to roll back to a previously stable version in case a new deployment introduces unforeseen errors or security regressions. This is critical due to the non-deterministic nature of AI model behavior.
+
+
